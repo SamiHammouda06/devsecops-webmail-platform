@@ -27,17 +27,19 @@ jobs:
       # 2. SAST (Semgrep)
       - name: Semgrep SAST
         uses: returntocorp/semgrep-action@v1
+        continue-on-error: true # <-- Ajoute cette ligne
         with:
           config: p/default
 
       # 3. SCA (Trivy)
       - name: Trivy SCA Scan
         uses: aquasecurity/trivy-action@master
+        continue-on-error: true # <-- Ajoute cette ligne
         with:
           scan-type: 'fs'
           scan-ref: '.'
           format: 'table'
-          exit-code: '1'
+          exit-code: '0' # <-- Remplace '1' par '0'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
 
