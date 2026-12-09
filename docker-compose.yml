@@ -38,6 +38,7 @@ services:
       - mailstate:/var/mail-state
       - maillogs:/var/log/mail
     environment:
+      - PERMIT_DOCKER=connected-networks
       - ENABLE_SPAMASSASSIN=0
       - ENABLE_CLAMAV=0
       - ENABLE_FAIL2BAN=0
@@ -109,6 +110,7 @@ services:
       - "9090:9090"
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
       - prometheus_data:/prometheus
     networks:
       - devsecops-net

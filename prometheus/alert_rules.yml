@@ -1,0 +1,22 @@
+groups:
+  - name: Infrastructure-Alerts
+    rules:
+      # Alerte Attaque : Reste en ROUGE tant que le compteur est > 0
+      - alert: ApplicationAttackDetected
+        expr: app_attacks_total > 0
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "🚨 Attaque Applicative Détectée !"
+          description: "Une attaque de type {{ $labels.attack_type }} a été détectée."
+
+      # Alerte CPU : Se déclenche si le CPU dépasse 30% pendant 10 secondes
+      - alert: HighCpuUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 30
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "🔴 CPU élevé sur le serveur"
+          description: "Le CPU est à {{ $value }}%."
